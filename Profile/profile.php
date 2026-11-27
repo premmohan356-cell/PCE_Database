@@ -19,7 +19,7 @@ if(empty($_SESSION["username"])){
   <body>
     <!-- Side Profile work..............................(start) -->
     <aside
-      class="w-25 min-vh-100 fixed-top bg-inverse d-none md:d-block z-drawer"
+      class="w-25 min-vh-100 fixed-top bg-inverse z-drawer show"
       id="Aside-box"
     >
       <button
