@@ -12,18 +12,31 @@ $res=$db->query($getDataQuery);
 $userdData=$res->fetch_assoc();
 $freeSpace=($userdData["Storage"])-($userdData["User_Storage"]);
 if($fileSize<=$freeSpace){
-    echo "FileSpace is available";
+    if(file_exists("../DATA/User_{$userdData['Id']}/$fileName")){
+        echo "File Already Exist";
+    }else{
+         $MoveData=move_uploaded_file($filePath,"../DATA/User_{$userdData['Id']}/$fileName");
+        if($MoveData){
+            $EntriesQuery="INSERT INTO User_{$userdData['Id']}(Item_Name,Item_Size)VALUES('$fileName','$fileSize'); ";
+            // echo $EntriesQuery;
+            $res=$db->query($EntriesQuery);
+            if($res){
+
+                echo "Data Successfully Uploaded";
+            }else{
+                echo "Data Failed To Upload";
+            }
+        }else{
+            echo "Data Failed to Upload";
+            }
+    }
+    
 }else{
     echo "FileSpace is Out of Limit";
 }
 // if($file["size"]<)
 // echo $fileName."  ".$filePath;
-// $MoveData=move_uploaded_file($filePath,"../DATA/".$fileName);
-// if($MoveData){
-//     echo "Data Successfully Uploaded";
-// }else{
-//     echo "Data Failed to Upload";
-// }
+//
 
 
 
