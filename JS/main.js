@@ -18,34 +18,45 @@ $(document).ready(function () {
     });
   });
   // Showing and hiding the Password ..............................................................
-  $("#checkpass").on("click", function () {
-    if (checkBox.getAttribute("checked") == "false") {
-      $("#PassInput").attr("type", "text");
+  $("#checkpass").on("click", () => {
+    ShowHide($("#checkpass")[0], $("#PassInput")[0]);
+  });
+  $("#log_checkpass").on("click", () => {
+    ShowHide(
+      document.getElementById("log_checkpass"),
+      document.querySelector("#LoginPInput"),
+    );
+  });
+  function ShowHide(box, Inp) {
+    // console.log(box, Inp);
+    if (box.getAttribute("checked") == "false") {
+      $(Inp).attr("type", "text");
       // alert(checkBox.getAttribute("checked"));
-      checkBox.setAttribute("checked", "true");
-      checkBox.firstElementChild.classList.add("showing-fa");
-      checkBox.firstElementChild.classList.remove("hiding-fa");
+      box.setAttribute("checked", "true");
+      box.firstElementChild.classList.add("showing-fa");
+      box.firstElementChild.classList.remove("hiding-fa");
     } else {
-      $("#PassInput").attr("type", "password");
-      checkBox.setAttribute("checked", "false");
-      checkBox.firstElementChild.classList.add("hiding-fa");
-      checkBox.firstElementChild.classList.remove("showing-fa");
+      $(Inp).attr("type", "password");
+      box.setAttribute("checked", "false");
+      box.firstElementChild.classList.add("hiding-fa");
+      box.firstElementChild.classList.remove("showing-fa");
+    }
+  }
+
+  // Login and SignUp toggle..........................................
+  let SignLogTog = document.querySelector("#log-sign-Tog-btn");
+  SignLogTog.addEventListener("click", function () {
+    let SignPage = document.getElementById("SignUpPage");
+    let LogPage = document.getElementById("LoginPage");
+    SignPage.classList.toggle("d-none");
+    LogPage.classList.toggle("d-none");
+    // console.log(this.innerHTML);
+    if (this.innerText == "Login") {
+      this.innerText = "Signup";
+    } else {
+      this.innerText = "Login";
     }
   });
-});
-// Login and SignUp toggle..........................................
-let SignLogTog = document.querySelector("#log-sign-Tog-btn");
-SignLogTog.addEventListener("click", function () {
-  let SignPage = document.getElementById("SignUpPage");
-  let LogPage = document.getElementById("LoginPage");
-  SignPage.classList.toggle("d-none");
-  LogPage.classList.toggle("d-none");
-  // console.log(this.innerHTML);
-  if (this.innerText == "Login") {
-    this.innerText = "Signup";
-  } else {
-    this.innerText = "Login";
-  }
 });
 // Email_input......................
 $(document).ready(function () {

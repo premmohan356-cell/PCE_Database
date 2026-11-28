@@ -46,11 +46,14 @@ if(empty($_SESSION["username"])){
       </p>
       <!-- Upload Button................work..........(start) -->
       <div class="btn-box mt-9">
+        <form action="">
         <button
-          class="w-75 d-block mx-auto border-0 rounded-pill p-4 shadow-lg"
+        type="button"
+          class="w-75 d-block mx-auto border-0 rounded-pill p-4 shadow-lg position-relative"
         >
-          Upload Btn <i class="fa fa-upload" aria-hidden="true"></i>
+          Upload Btn <i class="fa fa-upload" aria-hidden="true"></i><input type="file" class="position-absolute h-100 w-100 top-0 start-0 opacity-0" id="Upload_Files" name="data">
         </button>
+        </form>
       </div>
       <!-- Upload Button................work..........(start) -->
       <div class="my-4">
@@ -71,8 +74,9 @@ if(empty($_SESSION["username"])){
         <button
           class="w-auto d-block mx-auto border-0 rounded-pill px-5 py-3 shadow-lg bg-subtle-danger"
         >
+        <a href="./PHP/logout.php" class="text-decoration-none fg-emphasis-danger">
           Logout <i class="fa fa-sign-out" aria-hidden="true"></i>
-        </button>
+        </a></button>
       </div>
     </aside>
     <!-- Side Profile work..............................(end) -->

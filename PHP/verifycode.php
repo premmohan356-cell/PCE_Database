@@ -6,7 +6,7 @@ if($server=="POST"){
     // $emailId="raji78@gmail.com";
     $V_CODE=$_POST["v_code"];
     // $V_CODE="012562";
-    $myquery="SELECT * FROM userdetails WHERE Email=TRIM('$emailId') AND Activate_Code=TRIM('$V_CODE');";
+    $myquery="SELECT * FROM userdetails WHERE Email=TRIM('$emailId') AND Activate_Code=TRIM($V_CODE);";
     $res=$db->query($myquery);
     if($res->num_rows){
         $updateQuery="UPDATE userdetails SET Status='Active' WHERE Email=TRIM('$emailId');";

@@ -28,7 +28,8 @@ body {
   aspect-ratio: auto;
   box-shadow: 0px 0px 0px 0px white;
 }
-#checkpass {
+#checkpass,
+#log_checkpass {
   position: absolute;
   bottom: 5px;
   left: 68%;

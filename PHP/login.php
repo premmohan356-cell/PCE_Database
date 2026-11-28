@@ -20,12 +20,15 @@
         <div class="text-white mt-2 position-relative">
           <label for="LoginPInput" class="form-label mb-2">Password</label>
           <input
-            type="text"
+            type="password"
             maxlength="7"
             class="form-control w-75"
             id="LoginPInput"
             required
           />
+           <span id="log_checkpass" checked="false"
+                ><i class="fa-solid fa-eye hiding-fa"></i
+              ></span>
         </div>
 
         <button
