@@ -18,6 +18,12 @@ html::-webkit-scrollbar-thumb {
 }
 #Aside-box {
   width: 75%;
+  transform: translate(-100%);
+  transition: 400ms;
+  transition-property: transform;
+}
+#Aside-box.show {
+  transform: translate(0px);
 }
 
 @media (min-width: 768px) {
@@ -26,5 +32,7 @@ html::-webkit-scrollbar-thumb {
   }
   #Aside-box {
     width: 25%;
+    transition: none;
+    transform: translate(0px);
   }
 }

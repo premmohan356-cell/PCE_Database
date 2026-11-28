@@ -59,3 +59,12 @@ button:disabled {
   pointer-events: auto !important;
   cursor: not-allowed !important;
 }
+.min_widht {
+  max-width: 550px;
+  margin-inline-start: auto;
+}
+@media (max-width: 468px) {
+  .min_widht {
+    margin: 0 auto;
+  }
+}

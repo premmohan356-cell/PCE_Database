@@ -6,7 +6,7 @@
 $(document).ready(function () {
   $(".Aside-button").click(function () {
     // alert("heelo");
-    $("#Aside-box").toggleClass("d-none");
+    $("#Aside-box").toggleClass("show");
   });
   // alert("Heelo");
   // Upload Button............................................

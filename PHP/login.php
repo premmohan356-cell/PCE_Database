@@ -2,7 +2,7 @@
   <div class="col-md-6 p-5"></div>
   <div class="col-md-6">
     <div
-      class="w-100 ms-auto text-white p-3 border border-light rounded-4 blur-back"
+      class="w-100 ms-auto text-white p-3 border border-light rounded-4 blur-back min_widht"
     >
       <form action="" id="login-form">
         <h1 class="text-light fs-3">Login Form</h1>
