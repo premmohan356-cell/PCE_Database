@@ -10,7 +10,7 @@ $filePath=$file["tmp_name"];
 $getDataQuery="SELECT * FROM userdetails WHERE Email='$email'";
 $res=$db->query($getDataQuery);
 $userdData=$res->fetch_assoc();
-$freeSpace=($userdData["Storage"])-($userdData["User_Storage"]);
+$freeSpace=($userdData["Storage"])-($userdData["Used_Storage"]);
 if($fileSize<=$freeSpace){
     if(file_exists("../DATA/User_{$userdData['Id']}/$fileName")){
         echo "File Already Exist";
