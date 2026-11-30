@@ -25,3 +25,8 @@ $(document).ready(function () {
     });
   });
 });
+
+function Relod() {
+  // console.log("Heelo");
+  window.location.replace("./PHP/logout.php");
+}

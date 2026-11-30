@@ -1,8 +1,16 @@
 <?php
+require("../PHP/db.php");
 session_start();
 if(empty($_SESSION["username"])){
   header("Location:../index.php");
 }
+$email=$_SESSION["username"];
+$UserQuery="SELECT * FROM userdetails WHERE Email='$email'";
+$UserData=$db->query($UserQuery);
+
+$UserName=($UserData->fetch_assoc())["Full_Name"];
+
+
 ?>
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -19,7 +27,7 @@ if(empty($_SESSION["username"])){
   <body>
     <!-- Side Profile work..............................(start) -->
     <aside
-      class="w-25 min-vh-100 fixed-top bg-inverse z-drawer show"
+      class="w-25 min-vh-100 fixed-top bg-inverse z-drawer "
       id="Aside-box"
     >
       <button
@@ -42,7 +50,7 @@ if(empty($_SESSION["username"])){
       <!-- Profile Image........................................(end) -->
 
       <p class="fg-black text-center mt-5 fs-xl fw-medium text-shad">
-        Rohan Kumar
+        <?php echo $UserName;?>
       </p>
       <!-- Upload Button................work..........(start) -->
       <div class="btn-box mt-9">
@@ -74,7 +82,7 @@ if(empty($_SESSION["username"])){
         <button
           class="w-auto d-block mx-auto border-0 rounded-pill px-5 py-3 shadow-lg bg-subtle-danger"
         >
-        <a href="./PHP/logout.php" class="text-decoration-none fg-emphasis-danger">
+        <a href="#" class="text-decoration-none fg-emphasis-danger" onclick="Relod()">
           Logout <i class="fa fa-sign-out" aria-hidden="true"></i>
         </a></button>
       </div>
