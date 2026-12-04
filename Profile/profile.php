@@ -77,7 +77,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
             style="height: 20px;width:<?php echo $WidthStore; ?>%;"
           ></div>
         </div>
-        <p class="fg-black mb-0 text-center fs-md fw-medium">7.41 MB/10 MB</p>
+        <p class="fg-black mb-0 text-center fs-md fw-medium" id="Stor-msg"><?php echo $used_Stor?> MB/<?php echo $Storage ?> MB</p>
       </div>
       <div id="logut-btnbox " class="position-absolute bottom-0 w-100 pb-3">
         <button
