@@ -9,20 +9,34 @@ $fileName=$file["name"];
 $filePath=$file["tmp_name"];
 $getDataQuery="SELECT * FROM userdetails WHERE Email='$email'";
 $res=$db->query($getDataQuery);
-$userdData=$res->fetch_assoc();
-$freeSpace=($userdData["Storage"])-($userdData["User_Storage"]);
+$userData=$res->fetch_assoc();
+$freeSpace=($userData["Storage"])-($userData["Used_Storage"]);
 if($fileSize<=$freeSpace){
-    if(file_exists("../DATA/User_{$userdData['Id']}/$fileName")){
+    if(file_exists("../DATA/User_{$userData['Id']}/$fileName")){
         echo "File Already Exist";
     }else{
-         $MoveData=move_uploaded_file($filePath,"../DATA/User_{$userdData['Id']}/$fileName");
+         $MoveData=move_uploaded_file($filePath,"../DATA/User_{$userData['Id']}/$fileName");
         if($MoveData){
-            $EntriesQuery="INSERT INTO User_{$userdData['Id']}(Item_Name,Item_Size)VALUES('$fileName','$fileSize'); ";
+            $EntriesQuery="INSERT INTO User_{$userData['Id']}(Item_Name,Item_Size)VALUES('$fileName','$fileSize'); ";
             // echo $EntriesQuery;
             $res=$db->query($EntriesQuery);
             if($res){
 
-                echo "Data Successfully Uploaded";
+                // echo "Data Successfully Uploaded";
+                // Update UserDetails Used Storage....................................
+                $UsedStrQuery="SELECT SUM(Item_Size) AS SUMSIZE FROM User_{$userData['Id']};";
+                $USD=($db->query($UsedStrQuery))->fetch_assoc();
+                $USDSTR=round($USD["SUMSIZE"],2);
+                // Updating Query.....................
+                $UpdUser="UPDATE userdetails SET Used_Storage='$USDSTR' WHERE Email='$email' ;";
+                if($db->query($UpdUser)){             
+            // Creation of Array................................. 
+                echo json_encode(array("Msg"=>"Data Successfully Uploaded","Total_Str"=>"{$userData['Storage']}","Usd_Str"=>"$USDSTR"));
+                    
+                }else{
+                    echo "Data Failed To Upload";
+                }
+
             }else{
                 echo "Data Failed To Upload";
             }

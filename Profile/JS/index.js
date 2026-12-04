@@ -20,7 +20,19 @@ $(document).ready(function () {
       contentType: false,
       cache: false,
       success: function (res) {
-        window.alert(res);
+        if (res) {
+          try {
+            let objRes = JSON.parse(res);
+            let Per = (objRes["Usd_Str"] / objRes["Total_Str"]) * 100;
+            $("#Stor-fill").css("width", Per + "%");
+            $("#Stor-msg").text(
+              `${objRes["Usd_Str"]} MB/${objRes["Total_Str"]} MB`,
+            );
+            window.alert(objRes["Msg"]);
+          } catch (e) {
+            window.alert(res);
+          }
+        }
       },
     });
   });

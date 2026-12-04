@@ -60,6 +60,8 @@ $(document).ready(function () {
 });
 // Email_input......................
 $(document).ready(function () {
+  let SignLogTog = document.querySelector("#log-sign-Tog-btn");
+
   $("#EmailInput").on("input", function () {
     $(".spiner-css").addClass("fa-cog fa-spin");
     $(".spiner-css").removeClass("d-none fa-circle-check fa-times text-danger");
@@ -169,10 +171,13 @@ $(document).ready(function () {
           window.setTimeout(function () {
             console.log("Go To Your Login page...");
             $("#veri-form")[0].reset();
+            $("#SignForm")[0].reset();
+            $(".spiner-css").addClass("d-none");
             $("#veri-form").addClass("d-none");
             $("#SignForm").removeClass("d-none");
             $("#veri-sub-btn").attr("disabled", false);
             $("veri-sub-btn").css("cursor", "pointer");
+            $("#sucess-msg").addClass("d-none");
             SignLogTog.click();
           }, 3000);
         } else {
