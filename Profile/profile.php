@@ -7,10 +7,11 @@ if(empty($_SESSION["username"])){
 $email=$_SESSION["username"];
 $UserQuery="SELECT * FROM userdetails WHERE Email='$email'";
 $UserData=$db->query($UserQuery);
-
-$UserName=($UserData->fetch_assoc())["Full_Name"];
-
-
+$UserDataArray=$UserData->fetch_assoc();
+$UserName=$UserDataArray["Full_Name"];
+$used_Stor=$UserDataArray["Used_Storage"];
+$Storage=$UserDataArray["Storage"];
+$WidthStore=round(($used_Stor*100)/$Storage,2);
 ?>
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -72,8 +73,8 @@ $UserName=($UserData->fetch_assoc())["Full_Name"];
         >
           <div
             id="Stor-fill"
-            class="w-75 bg-primary"
-            style="height: 20px"
+            class=" bg-primary"
+            style="height: 20px;width:<?php echo $WidthStore; ?>%;"
           ></div>
         </div>
         <p class="fg-black mb-0 text-center fs-md fw-medium">7.41 MB/10 MB</p>

@@ -20,7 +20,9 @@ $(document).ready(function () {
       contentType: false,
       cache: false,
       success: function (res) {
-        window.alert(res);
+        if (res.trim() == "Data Successfully Uploaded") {
+          window.location.reload();
+        }
       },
     });
   });
