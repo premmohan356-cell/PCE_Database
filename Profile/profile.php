@@ -64,7 +64,24 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
         </button>
         </form>
       </div>
-      <!-- Upload Button................work..........(start) -->
+      <!-- Upload Button................work..........(end) -->
+       <!-- Upload progres.........................(star) -->
+
+       <div class="my-4 d-none" id="Upload_Msg_UI">
+        <!-- <hr class=" m-0 mx-auto border-info border-3"> -->
+        <p class="fg-black mb-0 text-center fs-md fw-medium mb-3">Upload</p>
+        <div
+          class="w-75 bg-secondary mx-auto rounded-pill overflow-hidden"
+        >
+          <div
+            class=" bg-muted-info uploadfill text-center "
+            style="height: 20px; width:0%" 
+          ></div>
+        </div>
+        <div class="alert theme-success w-75 p-0 border-0 py-1 d-flex justify-content-center align-items-center mx-auto mt-2 d-none" id="Upload_MSG">Success</div>
+        <!-- <hr class=" mt-2 mx-auto border-info border-3"> -->
+      </div>
+       <!-- Upload progres.........................(end) -->
       <div class="my-4">
         <p class="fg-black mb-0 text-center fs-md fw-medium">Storage</p>
         <div

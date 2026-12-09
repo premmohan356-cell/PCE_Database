@@ -12,6 +12,7 @@ $(document).ready(function () {
   // Upload Button............................................
   let Up_Inp = document.getElementById("Upload_Files");
   Up_Inp.addEventListener("change", function () {
+    // console.log("heelo");
     $.ajax({
       method: "POST",
       url: "./PHP/upload.php",
@@ -19,7 +20,17 @@ $(document).ready(function () {
       processData: false,
       contentType: false,
       cache: false,
+      xhr: function () {
+        xhr = new XMLHttpRequest();
+        xhr.upload.addEventListener("progress", function (events) {
+          // Uploading Section.....................................(start).....................
+          ShowUploadedUI(events);
+          // Uploading Section.....................................(end).....................
+        });
+        return xhr;
+      },
       success: function (res) {
+        console.log(res);
         if (res) {
           try {
             let objRes = JSON.parse(res);
@@ -28,8 +39,18 @@ $(document).ready(function () {
             $("#Stor-msg").text(
               `${objRes["Usd_Str"]} MB/${objRes["Total_Str"]} MB`,
             );
-            window.alert(objRes["Msg"]);
+            console.log(objRes["Msg"]);
+            // Uploading Message.......................
+            $("#Upload_MSG").removeClass("d-none");
+            $("#Upload_MSG").text("Success");
+            window.setTimeout(function () {
+              $("#Upload_MSG").addClass("d-none");
+              window.setTimeout(function () {
+                $("#Upload_Msg_UI").addClass("d-none");
+              }, 2000);
+            }, 2000);
           } catch (e) {
+            $("#Upload_Msg_UI").addClass("d-none");
             window.alert(res);
           }
         }
@@ -41,4 +62,15 @@ $(document).ready(function () {
 function Relod() {
   // console.log("Heelo");
   window.location.replace("./PHP/logout.php");
+}
+
+function ShowUploadedUI(e) {
+  let Load_Pro = e.loaded;
+  let Total_Pro = e.total;
+  let Widhtbar = ((Load_Pro * 100) / Total_Pro).toFixed(0);
+  $("#Upload_Msg_UI").removeClass("d-none");
+  $(".uploadfill")[0].style.width = Widhtbar + "%";
+  $(".uploadfill").text(Widhtbar + "%");
+  $("#Upload_MSG").removeClass("d-none");
+  $("#Upload_MSG").text("Uploading In Progress");
 }
