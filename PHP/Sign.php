@@ -16,7 +16,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
         
         $sendEmail=mail($email,"Verfication Code For PCE Drive","$user, your Verification is $strv_code.
         Please do Not share it with anyone.
-        Thanks For the Team of PCE_DRIVE.");
+        Thanks For the Team of PCE_DRIVE.","From:premmohan356@gmail.com");
         if($sendEmail){
         $newquery="INSERT INTO userdetails(Full_Name,Email,Password,Activate_Code)VALUES('$user','$email','$pass','$strv_code');";
         if($db->query($newquery)){
