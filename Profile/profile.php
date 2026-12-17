@@ -140,28 +140,77 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
           </button>
         </div>
       </div>
-      <div class="m-4">
-    <?php
+      <div class="m-4 row">
+        
+      <?php
     $tablequery="SELECT * FROM user_{$UserDataArray['Id']}";
     $res=$db->query($tablequery);
     while($filesData= $res->fetch_assoc()){
       $pathdetails=pathinfo($filesData["Item_Name"]);
-      // print_r($pathdetails);
-      echo $pathdetails['filename']."<br>";
-    }
-    
-    ?>
-        <div class="row">
-          <div class="col-12 md:col-6 lg:col-4">
-            <div class="w-100 h-100 rounded-pill">
-              <div class="bg-info">
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                Temporibus, officia? Ad vitae dolores laborum officia omnis
-                adipisci numquam beatae facere.
+      $filename=$pathdetails["filename"];
+      $image;
+      switch($pathdetails['extension']){
+        case "png":
+        case "jpeg":
+        case "jpg":{
+          $image="icons/image.svg";
+        }
+        break;
+        case "mp3":{
+          $image="icons/audio.svg";
+        }
+        break;
+        case "mp4":{
+          $image="icons/video.svg";
+
+        }
+        break;
+        case "xls":
+        case "xlsx":{
+          $image="icons/xml.svg";
+        }
+        break;
+        case "doc":
+        case"docx":{
+          $image="icons/word.svg";
+        }
+        break;
+          case "ppt":
+          case "pptx";{
+            $image="icons/powerpoint.svg";
+          }
+          break;    
+          default:{
+            $image="icons/file.svg";
+          }      
+
+
+      }
+      
+      // Making the Box..........................................(start)
+      echo '<div class="col-12 md:col-6 lg:col-4">
+            <div class="w-100 border border-white rounded-4 mb-2 md:mb-4" id="BoxStyle">
+              <div class="d-flex p-3 " style="max-height:120px">
+                <img src="'.$image.'" alt="" class="iconsImg">
+                <div class=" overflow-hidden" >
+                 '.$filename.'
+                </div>
+              </div>
+              <div class="d-flex justify-content-around border-top border-secondary p-3 py-4 toolBoxDiv">
+                <a class="fa fa-eye" href="./DATA/User_'.$UserDataArray['Id'].'/'.$filename.'.'."{$pathdetails['extension']}".'"></a>
+                <i class="fa fa-trash" id="DeleteBtn"></i>
+                <a class="fa fa-download" href="./DATA/User_'.$UserDataArray['Id'].'/'.$filename.'.'."{$pathdetails['extension']}".'" download="Database_Img"></a>
+              </div>
               </div>
             </div>
-          </div>
-        </div>
+          ';
+      // Making the Box..........................................(end)
+
+      
+    }
+    
+      ?>
+        
       </div>
     </div>
     <script src="./node_modules/jquery/dist/jquery.min.js"></script>

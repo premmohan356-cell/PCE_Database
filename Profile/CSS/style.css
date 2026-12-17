@@ -25,7 +25,33 @@ html::-webkit-scrollbar-thumb {
 #Aside-box.show {
   transform: translate(0px);
 }
-
+.iconsImg {
+  max-height: 100px;
+  width: auto;
+  /* max-height: 80px; */
+}
+#BoxStyle {
+  max-height: 160px;
+  transition: linear 200ms;
+}
+#BoxStyle:hover {
+  transform: scale(1.05);
+}
+.toolBoxDiv:hover {
+  background: rgb(61, 60, 60);
+}
+.toolBoxDiv a {
+  text-decoration: none;
+  color: white;
+  transition: linear 200ms;
+}
+.toolBoxDiv a:hover {
+  transform: scale(1.2);
+  text-shadow: 0px 0px 5px black;
+}
+.toolBoxDiv a[download="Database_Img"] {
+  color: green;
+}
 @media (min-width: 768px) {
   #Content-box {
     width: 75%;

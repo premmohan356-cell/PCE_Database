@@ -47,6 +47,7 @@ $(document).ready(function () {
               $("#Upload_MSG").addClass("d-none");
               window.setTimeout(function () {
                 $("#Upload_Msg_UI").addClass("d-none");
+                location.reload();
               }, 2000);
             }, 2000);
           } catch (e) {
@@ -55,6 +56,12 @@ $(document).ready(function () {
           }
         }
       },
+    });
+  });
+  let DeleteButtons = document.querySelectorAll("#DeleteBtn");
+  DeleteButtons.forEach((n) => {
+    n.addEventListener("click", function () {
+      window.alert("Delete");
     });
   });
 });
