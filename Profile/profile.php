@@ -27,7 +27,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
   </head>
   <body>
     <!-- Side Profile work..............................(start) -->
-    <aside class="w-25 min-vh-100 fixed-top bg-inverse z-drawer" id="Aside-box">
+    <aside class="w-25 min-vh-100 fixed-top bg-white z-drawer" id="Aside-box" >
       <button
         class="fg-black fs-2xl px-3 rounded-circle position-absolute end-0 top-0 border-0 bg-transparent d-block md:d-none Aside-button"
         id=""
@@ -104,6 +104,14 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
           <?php echo $used_Stor?> MB/<?php echo $Storage ?> MB
         </p>
       </div>
+      
+      <div class="">
+        <ul class="list-group tableStyle"  data-bs-theme="light">
+          <li class="list-group-item list-group-item-action fg-black" id="myFiles">My Files</li>
+          <li class="list-group-item list-group-item-action fg-black" id="favoriteFiles">Favorite Files</li>
+          <li class="list-group-item list-group-item-action fg-black" id="buyStorage.php">Buy Storage</li>
+        </ul>
+      </div>
       <div id="logut-btnbox " class="position-absolute bottom-0 w-100 pb-3">
         <button
           class="w-auto d-block mx-auto border-0 rounded-pill px-5 py-3 shadow-lg bg-subtle-danger"
@@ -140,15 +148,16 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
           </button>
         </div>
       </div>
-      <div class="m-4 row">
+      <div class="m-4 row" id="Content_Files_Box">
         
       <?php
-    $tablequery="SELECT * FROM user_{$UserDataArray['Id']}";
-    $res=$db->query($tablequery);
-    while($filesData= $res->fetch_assoc()){
+      $tablequery="SELECT * FROM user_{$UserDataArray['Id']}";
+       $res=$db->query($tablequery);
+      while($filesData= $res->fetch_assoc()){
       $pathdetails=pathinfo($filesData["Item_Name"]);
       $filename=$pathdetails["filename"];
       $image;
+      // Defining the extension Image..................................(start).............
       switch($pathdetails['extension']){
         case "png":
         case "jpeg":
@@ -183,6 +192,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
           default:{
             $image="icons/file.svg";
           }      
+        // Defining the extension Image..................................(end).............
 
 
       }
@@ -207,7 +217,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
       // Making the Box..........................................(end)
 
       
-    }
+      }
     
       ?>
         

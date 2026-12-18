@@ -64,6 +64,21 @@ $(document).ready(function () {
       window.alert("Delete");
     });
   });
+  // Multiple pages work.....................................
+
+  $(".tableStyle li").each(function () {
+    $(this).click(function () {
+      let linkText = $(this).attr("id");
+      $.ajax({
+        method: "POST",
+        url: "./PHP/Pages/" + linkText + ".php",
+        beforeSend: function () {},
+        success: function (res) {
+          $("#Content_Files_Box").html(res);
+        },
+      });
+    });
+  });
 });
 
 function Relod() {

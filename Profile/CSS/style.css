@@ -52,6 +52,10 @@ html::-webkit-scrollbar-thumb {
 .toolBoxDiv a[download="Database_Img"] {
   color: green;
 }
+.tableStyle li {
+  cursor: pointer;
+  user-select: none;
+}
 @media (min-width: 768px) {
   #Content-box {
     width: 75%;
