@@ -72,9 +72,17 @@ $(document).ready(function () {
       $.ajax({
         method: "POST",
         url: "./PHP/Pages/" + linkText + ".php",
-        beforeSend: function () {},
+        beforeSend: function () {
+          // $("#loderBox").addClass("d-flex");
+          // alert("heelo");
+          $("#loaderBox").removeClass("d-none").addClass("d-flex");
+        },
         success: function (res) {
-          $("#Content_Files_Box").html(res);
+          window.setTimeout(function () {
+            $("#loaderBox").addClass("d-none");
+            $("#loaderBox").removeClass("d-flex");
+            $("#Content_Files_Box").html(res);
+          }, 1000);
         },
       });
     });

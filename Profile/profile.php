@@ -26,6 +26,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
     <link rel="stylesheet" href="CSS/style.css" />
   </head>
   <body>
+    <div class="position-fixed w-100 vh-100  z-dialog d-none flex-column justify-content-center align-items-center fs-lg fw-semibold " id="loaderBox" ><i class="fa fa-spinner fa-spin fs-5xl fg-emphasis-accent" aria-hidden="true"></i>Loading...</div>
     <!-- Side Profile work..............................(start) -->
     <aside class="w-25 min-vh-100 fixed-top bg-white z-drawer" id="Aside-box" >
       <button
@@ -47,7 +48,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
       </div>
       <!-- Profile Image........................................(end) -->
 
-      <p class="fg-black text-center mt-5 fs-xl fw-medium text-shad">
+      <p class="fg-black text-center mt-5 fs-xl fw-medium text-shadow">
         <?php echo $UserName;?>
       </p>
       <!-- Upload Button................work..........(start) -->
@@ -109,7 +110,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
         <ul class="list-group tableStyle"  data-bs-theme="light">
           <li class="list-group-item list-group-item-action fg-black" id="myFiles">My Files</li>
           <li class="list-group-item list-group-item-action fg-black" id="favoriteFiles">Favorite Files</li>
-          <li class="list-group-item list-group-item-action fg-black" id="buyStorage.php">Buy Storage</li>
+          <li class="list-group-item list-group-item-action fg-black" id="buyStorage">Buy Storage</li>
         </ul>
       </div>
       <div id="logut-btnbox " class="position-absolute bottom-0 w-100 pb-3">
@@ -149,7 +150,6 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
         </div>
       </div>
       <div class="m-4 row" id="Content_Files_Box">
-        
       <?php
       $tablequery="SELECT * FROM user_{$UserDataArray['Id']}";
        $res=$db->query($tablequery);
@@ -193,10 +193,7 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
             $image="icons/file.svg";
           }      
         // Defining the extension Image..................................(end).............
-
-
       }
-      
       // Making the Box..........................................(start)
       echo '<div class="col-12 md:col-6 lg:col-4">
             <div class="w-100 border border-white rounded-4 mb-2 md:mb-4" id="BoxStyle">
@@ -215,12 +212,10 @@ $WidthStore=round(($used_Stor*100)/$Storage,2);
             </div>
           ';
       // Making the Box..........................................(end)
-
-      
       }
-    
-      ?>
+       ?>
         
+      
       </div>
     </div>
     <script src="./node_modules/jquery/dist/jquery.min.js"></script>
