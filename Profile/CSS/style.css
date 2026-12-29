@@ -59,6 +59,7 @@ html::-webkit-scrollbar-thumb {
 #loaderBox {
   background-color: rgba(0, 0, 0, 0.671);
 }
+
 @media (min-width: 768px) {
   #Content-box {
     width: 75%;
